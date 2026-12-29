@@ -5,18 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>AIS Certificate</title>
   <style>
-    :root {
-      --bg-page: #0c1218;
-      --bg-shell: #17212b;
-      --bg-plate: #1b2530;
-      --bg-card: #212c38;
-      --border-card: #334252;
-      --border-subtle: #283544;
-      --green-label: #4db857;
-      --text-white: #f4f7fa;
-      --text-muted: #728294;
-    }
-
     * {
       box-sizing: border-box;
       margin: 0;
@@ -24,9 +12,9 @@
     }
 
     body {
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background-color: var(--bg-page);
-      color: var(--text-white);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: #0c1218;
+      color: #f4f7fa;
       display: flex;
       justify-content: center;
       min-height: 100vh;
@@ -36,7 +24,7 @@
     .certificate {
       width: 100%;
       max-width: 440px;
-      background-color: var(--bg-shell);
+      background-color: #17212b;
       border-radius: 26px;
       overflow: hidden;
       display: flex;
@@ -44,7 +32,6 @@
       box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
     }
 
-    /* Header with subtle layered green arcs */
     .header {
       position: relative;
       overflow: hidden;
@@ -82,7 +69,7 @@
     }
 
     .eyebrow {
-      font-size: 0.72rem;
+      font-size: 11px;
       font-weight: 500;
       letter-spacing: 0.22em;
       text-transform: uppercase;
@@ -91,7 +78,7 @@
     }
 
     .header h1 {
-      font-size: 1.65rem;
+      font-size: 26px;
       font-weight: 800;
       letter-spacing: 0.04em;
       color: #ffffff;
@@ -106,7 +93,7 @@
       border-radius: 999px;
       border: 1px solid rgba(255, 255, 255, 0.35);
       background: rgba(255, 255, 255, 0.14);
-      font-size: 0.82rem;
+      font-size: 13px;
       font-weight: 700;
       letter-spacing: 0.12em;
       color: #ffffff;
@@ -133,10 +120,9 @@
       stroke-linejoin: round;
     }
 
-    /* Plate Number Bar */
     .plate-bar {
-      background-color: var(--bg-plate);
-      border-bottom: 1px solid var(--border-subtle);
+      background-color: #1b2530;
+      border-bottom: 1px solid #283544;
       padding: 20px 20px 22px;
       display: flex;
       align-items: center;
@@ -146,6 +132,168 @@
 
     .label {
       display: block;
-      font-size: 0.66rem;
+      font-size: 10.5px;
       font-weight: 700;
       letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #4db857;
+      margin-bottom: 6px;
+    }
+
+    .plate-number {
+      font-size: 27px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: #ffffff;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.1;
+    }
+
+    .year-pill {
+      background: linear-gradient(180deg, #439d45 0%, #2f8233 100%);
+      color: #ffffff;
+      font-size: 21px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      padding: 11px 22px;
+      border-radius: 14px;
+      box-shadow: 0 4px 18px rgba(56, 158, 62, 0.35);
+      flex-shrink: 0;
+    }
+
+    .fields {
+      padding: 18px 18px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      flex: 1;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .card {
+      background-color: #212c38;
+      border: 1px solid #334252;
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+
+    .value {
+      font-size: 16.5px;
+      font-weight: 700;
+      color: #f4f7fa;
+      word-break: break-word;
+    }
+
+    .mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 15px;
+      font-weight: 400;
+      letter-spacing: 0.09em;
+      color: #d6e0ea;
+    }
+
+    .dash {
+      color: #95a4b4;
+      font-weight: 600;
+    }
+
+    .footer {
+      background-color: #1b2530;
+      border-top: 1px solid #283544;
+      padding: 16px 22px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11.5px;
+      color: #728294;
+    }
+
+    .status-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background-color: #4db857;
+      box-shadow: 0 0 8px rgba(77, 184, 87, 0.45);
+    }
+  </style>
+</head>
+<body>
+  <main class="certificate">
+    <header class="header">
+      <div class="header-content">
+        <p class="eyebrow">Certificate of Inspection</p>
+        <h1>AIS CERTIFICATE</h1>
+        <div class="verified-badge">
+          <span class="verified-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+          </span>
+          <span>VERIFIED</span>
+        </div>
+      </div>
+    </header>
+
+    <section class="plate-bar">
+      <div>
+        <span class="label">Plate Number</span>
+        <div class="plate-number">OR-01-32522</div>
+      </div>
+      <div class="year-pill">2018</div>
+    </section>
+
+    <section class="fields">
+      <div class="card">
+        <span class="label">Service Type</span>
+        <div class="value">ታክሲ</div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <span class="label">No of Seats</span>
+          <div class="value">3</div>
+        </div>
+        <div class="card">
+          <span class="label">Load Value</span>
+          <div class="value dash">&ndash;</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <span class="label">Chassis Number</span>
+        <div class="value mono">MD2A25BZ8FWF27155</div>
+      </div>
+
+      <div class="card">
+        <span class="label">Certificate No</span>
+        <div class="value mono">AIS-22-22-008000006178</div>
+      </div>
+
+      <div class="card">
+        <span class="label">Emission Status</span>
+        <div class="value dash">&ndash;</div>
+      </div>
+
+      <div class="card">
+        <span class="label">Service Zone Name</span>
+        <div class="value">Adaamaa</div>
+      </div>
+
+      <div class="card">
+        <span class="label">Inspection Center</span>
+        <div class="value dash">&ndash;</div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span class="status-dot" aria-hidden="true"></span>
+      <span>29 Dec 2026, 10:40</span>
+    </footer>
+  </main>
+</body>
+</html>
