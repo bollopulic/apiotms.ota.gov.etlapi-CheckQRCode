@@ -32,3 +32,283 @@
       color: var(--text-white);
       display: flex;
       justify-content: center;
+      min-height: 100vh;
+    }
+
+    .certificate {
+      width: 100%;
+      max-width: 440px;
+      background-color: var(--bg-shell);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
+    }
+
+    /* Header with subtle layered green arcs */
+    .header {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #27712b 0%, #3d9441 55%, #2f8034 100%);
+      padding: 28px 20px 26px;
+      text-align: center;
+    }
+
+    .header::before,
+    .header::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.08);
+      pointer-events: none;
+    }
+
+    .header::before {
+      width: 240px;
+      height: 240px;
+      top: -90px;
+      right: -70px;
+    }
+
+    .header::after {
+      width: 220px;
+      height: 220px;
+      bottom: -110px;
+      left: -60px;
+    }
+
+    .header-content {
+      position: relative;
+      z-index: 1;
+    }
+
+    .eyebrow {
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.88);
+      margin-bottom: 10px;
+    }
+
+    .header h1 {
+      font-size: 1.65rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: #ffffff;
+      margin-bottom: 18px;
+    }
+
+    .verified-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 8px 20px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: rgba(255, 255, 255, 0.14);
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: #ffffff;
+    }
+
+    .verified-icon {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #4cd158;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .verified-icon svg {
+      width: 13px;
+      height: 13px;
+      stroke: #ffffff;
+      stroke-width: 3;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    /* Plate Number Bar */
+    .plate-bar {
+      background-color: var(--bg-plate);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 20px 20px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .label {
+      display: block;
+      font-size: 0.66rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--green-label);
+      margin-bottom: 6px;
+    }
+
+    .plate-number {
+      font-size: 1.72rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: #ffffff;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.1;
+    }
+
+    .year-pill {
+      background: linear-gradient(180deg, #439d45 0%, #2f8233 100%);
+      color: #ffffff;
+      font-size: 1.32rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      padding: 11px 22px;
+      border-radius: 14px;
+      box-shadow: 0 4px 18px rgba(56, 158, 62, 0.35);
+      flex-shrink: 0;
+    }
+
+    /* Details Cards */
+    .fields {
+      padding: 18px 18px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      flex: 1;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-card);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+
+    .value {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text-white);
+      word-break: break-word;
+    }
+
+    .mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.94rem;
+      font-weight: 400;
+      letter-spacing: 0.09em;
+      color: #d6e0ea;
+    }
+
+    .dash {
+      color: #95a4b4;
+      font-weight: 600;
+    }
+
+    /* Footer Bar */
+    .footer {
+      border-top: 1px solid var(--border-subtle);
+      padding: 12px 18px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.7rem;
+      color: var(--text-muted);
+    }
+
+    .status-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background-color: #4db857;
+    }
+  </style>
+</head>
+<body>
+  <main class="certificate">
+    <header class="header">
+      <div class="header-content">
+        <p class="eyebrow">Certificate of Inspection</p>
+        <h1>AIS CERTIFICATE</h1>
+        <div class="verified-badge">
+          <span class="verified-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+          </span>
+          <span>VERIFIED</span>
+        </div>
+      </div>
+    </header>
+
+    <section class="plate-bar">
+      <div>
+        <span class="label">Plate Number</span>
+        <div class="plate-number">OR-01-32522</div>
+      </div>
+      <div class="year-pill">2018</div>
+    </section>
+
+    <section class="fields">
+      <div class="card">
+        <span class="label">Service Type</span>
+        <div class="value">ታክሲ</div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <span class="label">No of Seats</span>
+          <div class="value">3</div>
+        </div>
+        <div class="card">
+          <span class="label">Load Value</span>
+          <div class="value dash">&ndash;</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <span class="label">Chassis Number</span>
+        <div class="value mono">MD2A25BZ8FWF27155</div>
+      </div>
+
+      <div class="card">
+        <span class="label">Certificate No</span>
+        <div class="value mono">AIS-22-22-008000006178</div>
+      </div>
+
+      <div class="card">
+        <span class="label">Emission Status</span>
+        <div class="value dash">&ndash;</div>
+      </div>
+
+      <div class="card">
+        <span class="label">Service Zone Name</span>
+        <div class="value">Adaamaa</div>
+      </div>
+
+      <div class="card">
+        <span class="label">Inspection Center</span>
+        <div class="value dash">&ndash;</div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span class="status-dot" aria-hidden="true"></span>
+      <span>29 Dec 2026, 10:28</span>
+    </footer>
+  </main>
+</body>
+</html>
