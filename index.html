@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -31,15 +30,14 @@
       display: flex;
       justify-content: center;
       min-height: 100vh;
-      /* Gap on top, left, and right so the card is not edge-to-edge */
-      padding: 16px 14px 0;
+      padding: 16px 14px;
     }
 
     .certificate {
       width: 100%;
       max-width: 440px;
       background-color: var(--bg-shell);
-      border-radius: 26px 26px 0 0;
+      border-radius: 26px;
       overflow: hidden;
       display: flex;
       flex-direction: column;
@@ -151,142 +149,3 @@
       font-size: 0.66rem;
       font-weight: 700;
       letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--green-label);
-      margin-bottom: 6px;
-    }
-
-    .plate-number {
-      font-size: 1.72rem;
-      font-weight: 800;
-      letter-spacing: 0.08em;
-      color: #ffffff;
-      font-variant-numeric: tabular-nums;
-      line-height: 1.1;
-    }
-
-    .year-pill {
-      background: linear-gradient(180deg, #439d45 0%, #2f8233 100%);
-      color: #ffffff;
-      font-size: 1.32rem;
-      font-weight: 800;
-      letter-spacing: 0.04em;
-      padding: 11px 22px;
-      border-radius: 14px;
-      box-shadow: 0 4px 18px rgba(56, 158, 62, 0.35);
-      flex-shrink: 0;
-    }
-
-    /* Details Cards */
-    .fields {
-      padding: 18px 18px 28px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      flex: 1;
-    }
-
-    .grid-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-    }
-
-    .card {
-      background-color: var(--bg-card);
-      border: 1px solid var(--border-card);
-      border-radius: 12px;
-      padding: 14px 16px;
-    }
-
-    .value {
-      font-size: 1.05rem;
-      font-weight: 700;
-      color: var(--text-white);
-      word-break: break-word;
-    }
-
-    .mono {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.94rem;
-      font-weight: 400;
-      letter-spacing: 0.09em;
-      color: #d6e0ea;
-    }
-
-    .dash {
-      color: #95a4b4;
-      font-weight: 600;
-    }
-  </style>
-</head>
-<body>
-  <main class="certificate">
-    <header class="header">
-      <div class="header-content">
-        <p class="eyebrow">Certificate of Inspection</p>
-        <h1>AIS CERTIFICATE</h1>
-        <div class="verified-badge">
-          <span class="verified-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24">
-              <polyline points="20 6 9 17 4 12"></polyline>
-            </svg>
-          </span>
-          <span>VERIFIED</span>
-        </div>
-      </div>
-    </header>
-
-    <section class="plate-bar">
-      <div>
-        <span class="label">Plate Number</span>
-        <div class="plate-number">OR-01-32522</div>
-      </div>
-      <div class="year-pill">2018</div>
-    </section>
-
-    <section class="fields">
-      <div class="card">
-        <span class="label">Service Type</span>
-        <div class="value">ታክሲ</div>
-      </div>
-
-      <div class="grid-2">
-        <div class="card">
-          <span class="label">No of Seats</span>
-          <div class="value">3</div>
-        </div>
-        <div class="card">
-          <span class="label">Load Value</span>
-          <div class="value dash">&ndash;</div>
-        </div>
-      </div>
-
-      <div class="card">
-        <span class="label">Chassis Number</span>
-        <div class="value mono">MD2A25BZ8FWF27155</div>
-      </div>
-
-      <div class="card">
-        <span class="label">Certificate No</span>
-        <div class="value mono">AIS-22-22-008000006178</div>
-      </div>
-
-      <div class="card">
-        <span class="label">Emission Status</span>
-        <div class="value dash">&ndash;</div>
-      </div>
-
-      <div class="card">
-        <span class="label">Service Zone Name</span>
-        <div class="value">Adaamaa</div>
-      </div>
-
-      <div class="card">
-        <span class="label">Inspection Center</span>
-        <div class="value dash">&ndash;</div>
-      </div>
-    </section>
-  </main>
-</body>
-</html>
