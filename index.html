@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -12,9 +13,6 @@
       --bg-card: #212c38;
       --border-card: #334252;
       --border-subtle: #283544;
-      --green-light: #439a43;
-      --green-mid: #328236;
-      --green-dark: #216626;
       --green-label: #4db857;
       --text-white: #f4f7fa;
       --text-muted: #728294;
@@ -33,13 +31,16 @@
       display: flex;
       justify-content: center;
       min-height: 100vh;
+      /* Gap on top, left, and right so the card is not edge-to-edge */
+      padding: 16px 14px 0;
     }
 
     .certificate {
       width: 100%;
       max-width: 440px;
       background-color: var(--bg-shell);
-      min-height: 100vh;
+      border-radius: 26px 26px 0 0;
+      overflow: hidden;
       display: flex;
       flex-direction: column;
       box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
@@ -50,7 +51,7 @@
       position: relative;
       overflow: hidden;
       background: linear-gradient(135deg, #27712b 0%, #3d9441 55%, #2f8034 100%);
-      padding: 28px 20px 26px;
+      padding: 32px 20px 28px;
       text-align: center;
     }
 
@@ -178,7 +179,7 @@
 
     /* Details Cards */
     .fields {
-      padding: 18px 18px 22px;
+      padding: 18px 18px 28px;
       display: flex;
       flex-direction: column;
       gap: 12px;
@@ -216,24 +217,6 @@
     .dash {
       color: #95a4b4;
       font-weight: 600;
-    }
-
-    /* Footer Bar */
-    .footer {
-      border-top: 1px solid var(--border-subtle);
-      padding: 12px 18px 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 0.7rem;
-      color: var(--text-muted);
-    }
-
-    .status-dot {
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      background-color: #4db857;
     }
   </style>
 </head>
@@ -304,11 +287,6 @@
         <div class="value dash">&ndash;</div>
       </div>
     </section>
-
-    <footer class="footer">
-      <span class="status-dot" aria-hidden="true"></span>
-      <span>29 Dec 2026, 10:28</span>
-    </footer>
   </main>
 </body>
 </html>
